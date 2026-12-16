@@ -1,0 +1,31 @@
+@import "tailwindcss";
+body{color:#182e2b;background:#fcfbf7;font-family:"PingFang SC","Microsoft Yahei",sans-serif}
+button,select{cursor:pointer}button:hover{filter:brightness(.9)}button:disabled{opacity:.35;cursor:default}
+dialog{margin:auto;border-radius:24px;width:min(94vw,640px);max-height:90dvh;padding:26px;color:inherit}
+dialog::backdrop{background:#09201e88;backdrop-filter:blur(5px)}
+input,select{min-width:0;width:100%;font-size:17px;font-weight:600;padding:6px 0}
+h2{font-size:25px;font-weight:bold}label{display:block}button:focus-visible{outline:3px solid coral}
+body{background:#f7f7f2}
+header{height:76px}header nav button:hover,header a:hover{color:#bd4121}
+body:has(dialog[open]){overflow:hidden}
+#root>section{overflow:hidden}
+#root>section>img{object-position:50% 52%;animation:reveal .65s ease-out}
+#root>section>div.absolute{background:linear-gradient(90deg,#081d22c9,transparent 88%),linear-gradient(0deg,#071d2477,transparent 60%)}
+h1{letter-spacing:.02em;text-shadow:0 2px 16px #0002}
+main form{margin-top:-66px;box-shadow:0 14px 42px #22363012,0 1px 3px #0001}
+main form label:focus-within{color:teal}
+main form label svg{color:#d64d29}
+main form>button,dialog .bg-\[\#e95530\]{background:#ce4422}
+article img{transition:transform .5s}article:hover img{transform:scale(1.06)}
+article button[aria-pressed=true]{background:#fff0de;color:#c73b18}
+dialog[open]{animation:rise .25s ease-out}
+dialog section{animation:rise .22s ease-out}
+dialog section>div{padding:14px 0}
+dialog section>select{font-size:14px;color:#165447;padding:12px;background:#eff5ef;border-radius:10px;margin-top:12px}
+select.move{display:block;width:auto;color:#236855;font-size:12px}
+input[type=range]{accent-color:#165447}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes reveal{from{opacity:.6;transform:scale(1.04)}}
+@media(max-width:767px){dialog{padding:18px}main form{padding:18px}header{height:64px}#root>section>div.relative{padding-top:56px;padding-bottom:142px}main form>div span{width:100%}main form>div button{font-size:13px;padding:8px}#ideas{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
