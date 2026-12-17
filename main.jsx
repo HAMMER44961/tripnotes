@@ -4,6 +4,7 @@ import {Slot} from '@radix-ui/react-slot'
 import {cva} from 'class-variance-authority'
 import {MapPin,CalendarDays,Wallet,ArrowRight,Bookmark,UserRound,Compass,X,ChevronRight,ChevronLeft,Trash2,ArrowUp,ArrowDown,Download,Users,ExternalLink} from 'lucide-react'
 import './style.css'
+import Gansu from './Gansu.jsx'
 const styles=cva('inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors min-h-11 px-5',{variants:{variant:{default:'bg-[#e95530] text-white',secondary:'bg-[#edf1ec] text-[#193e36]',ghost:'hover:bg-black/5 px-2'}}})
 function Button({asChild,variant,className='',...p}){const C=asChild?Slot:'button';return <C className={styles({variant})+' '+className} {...p}/>}
 const cities=['成都','重庆','长沙'], pictures=[0,2,4], covers=[3,5,1]
@@ -68,4 +69,4 @@ return <><header className="flex justify-between items-center mx-auto max-w-7xl 
 <div className="bg-stone-100 rounded-2xl p-4 mb-4 text-sm"><label>总预算 ¥{budget}<input type="range" min="1" max={Math.max(5000,budget)} value={budget} onChange={e=>{B(+e.target.value);T("")}}/></label><div className="h-2 bg-stone-200 rounded-full overflow-hidden my-3"><div className={"h-full transition-all "+(total>budget?"bg-orange-600":"bg-teal-700")} style={{width:Math.min(100,total/budget*100)+"%"}}/></div><p>住宿 ¥{lodging}　餐饮 ¥{food}　市内交通 ¥{traffic}　门票 ¥{fees}</p><p className="font-bold text-lg my-2">预计 ¥{total}　{total>budget?'超预算 ¥'+(total-budget):'剩余 ¥'+(budget-total)}</p><p className="text-sm text-stone-600 mb-4">课堂估算，不含往返大交通。门票链接前往景点官方渠道，旅笔不代售门票；价格、开放时间及预约请以官方实时信息为准。</p></div>
 <Button disabled={!list.flat().length} onClick={save}>保存行程</Button> <Button asChild variant="secondary"><a download="旅笔行程.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(cities[city]+' '+people+'人 估算 ¥'+total+'（不含往返交通）\n'+list.map((a,j)=>'第'+(j+1)+'天 '+a.map(k=>spots[city][k][0]).join(' → ')).join('\n'))}><Download size={16}/>导出</a></Button></>}
 <p role="status" className="mt-3">{msg}</p></dialog></>}
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<><App/><Gansu/></>)
